@@ -3,7 +3,7 @@
 Official setup recipes, structured intake workflows, tool & permission reference, and installable Companion Agent Skill for **[Notie](https://notie.pro)**'s remote Model Context Protocol (MCP) server.
 
 - **Remote MCP Server URL:** `https://notie.pro/mcp` (Streamable HTTP + OAuth 2.1 PKCE)
-- **Plans:** Included on **Free ($0 forever)** and **Pro ($19/mo, or $15/mo billed yearly)**
+- **Plans:** Included on **Free ($0 forever)** and **Pro ($24/mo, or $19/mo billed yearly)**
 - **Live Documentation:** [https://notie.pro/integrations/mcp](https://notie.pro/integrations/mcp)
 - **Machine-Readable Docs:** [https://notie.pro/llms.txt](https://notie.pro/llms.txt) (or send `Accept: text/markdown` to any public URL on `notie.pro`)
 - **Try the Editor (No Account Needed):** [https://notie.pro/try](https://notie.pro/try)
@@ -159,14 +159,14 @@ Verified against official vendor pricing and documentation on **December 19, 202
 
 | Form Builder | Free Monthly Responses | Free Form Cap | Conditional Logic | E-Signatures on Free | File Uploads | First-Party Remote MCP Server | First Paid Tier (Monthly) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **[Notie](https://notie.pro)** | **Unlimited** | **Unlimited** | Free | **Free** (drawn or typed) | Pro ($19/mo: 10 MB/file, 5 GB) | **Yes — `https://notie.pro/mcp` (OAuth 2.1, Free & Pro)** | **$19/mo** ($15/mo yearly) |
+| **[Notie](https://notie.pro)** | **Unlimited** | **Unlimited** | Free | **Free** (drawn or typed) | **Free** (10 MB/file, 1 GB; Pro 100 MB/file, 25 GB) | **Yes — `https://notie.pro/mcp` (OAuth 2.1, Free & Pro)** | **$24/mo** ($19/mo yearly) |
 | **Google Forms** | Unlimited | Unlimited | Basic section jumps | Not built-in | Free (respondents sign in to Google) | No (REST API / third-party wrappers) | Workspace tiers |
 | **Tally** | Unlimited | Unlimited | Free | Free | Free (10 MB/file) | Yes — `https://api.tally.so/mcp` | $29/mo ($24/mo yearly) |
 | **Fillout** | 1,000 / mo | Unlimited | Free | Free | Free | No official remote MCP | $19/mo ($15/mo yearly) |
 | **Jotform** | 100 / mo (500 stored; 10,000 views/mo) | 5 active forms | Free (within caps) | Free (within caps) | Free (100 MB total space) | Yes — `https://mcp.jotform.com` | $39/mo ($34/mo yearly) |
 | **Typeform** | 10 / mo across account | Unlimited | Paid plans | Not built-in | Paid plans | No official remote MCP | $29/mo ($25/mo yearly) |
 | **Paperform** | None (14-day trial) | Trial only | Paid plans | Paid plans | Paid plans | Yes (paid account required) | $29/mo ($24/mo yearly) |
-| **ScoreApp** | 100 total leads lifetime | 1 live scorecard | Free (within cap) | Not built-in | Paidquiz/scorecard tiers | No official remote MCP | $39/mo ($32/mo yearly) |
+| **ScoreApp** | 100 total leads lifetime | 1 live scorecard | Free (within cap) | Not built-in | Paid quiz/scorecard tiers | No official remote MCP | $39/mo ($32/mo yearly) |
 
 ---
 

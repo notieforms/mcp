@@ -22,7 +22,7 @@ Use this skill whenever working with **Notie (`https://notie.pro`)** forms, page
 ## 2. Available MCP Tools by Scope
 
 ### Read pages, templates, links & analytics (`pages:read`)
-- `get_organization` — Check the connected organization's plan (`free` vs `pro`) and permitted workspaces. Call this first when plan-gated blocks (such as `fileUpload`, which requires Pro) are requested.
+- `get_organization` — Check the connected organization's plan (`free` vs `pro`) and permitted workspaces.
 - `list_workspaces` — List workspaces this OAuth connection is allowed to access.
 - `list_pages` — Search or list recent forms and pages (most recently modified first).
 - `get_page` — Read the full document structure, questions, options, conditional rules, and quiz points of a page. Private notes are never returned.
@@ -52,9 +52,9 @@ Use this skill whenever working with **Notie (`https://notie.pro`)** forms, page
    - Open with a concise heading or 1–2 sentence intro setting expectations (for example, how long the form takes and what happens after submission).
    - Group multi-part intake forms into clear sections (`section` blocks) with plain-language transitions.
    - End with a specific post-submission thank-you section telling the respondent what happens next.
-2. **Check plan fit before adding respondent file uploads:**
-   - Unlimited forms, unlimited responses, conditional logic, quiz scoring, electronic signatures, respondent answer copies, auto-closing forms, Google Sheets sync, and webhooks work on **Notie Free**.
-   - **File upload questions** require **Notie Pro** (up to 10 MB per file, 5 GB virus-checked storage). Check `get_organization` first or let the user know if their workspace is on Free.
+2. **Know what works on Free vs Pro:**
+   - Unlimited forms, unlimited responses, respondent file uploads (up to 10 MB/file, 1 GB storage, virus-checked), conditional logic, quiz scoring, electronic signatures, respondent answer copies, auto-closing forms, Google Sheets sync (3/form), and webhooks (5/form) all work on **Notie Free**.
+   - **Notie Pro** ($24/mo, or $19/mo yearly) raises file uploads to 100 MB/file and 25 GB storage, adds custom `yourname.notie.pro` subdomains, removes Notie branding, raises Google Sheets to 10/form, and adds up to 5 team members + 50 client guests.
 3. **Keep conditional rules acyclic and explicit:**
    - Any question or section can depend on an answer to another question above or below it, provided rules do not form a cycle.
    - Avoid making a conditionally hidden question block an unrelated downstream step unless the rule is clear.
