@@ -159,16 +159,16 @@ Verified against official vendor pricing and documentation on **December 20, 202
 
 | Form Builder | Free Monthly Responses | Free Form Cap | Conditional Logic | E-Signatures on Free | File Uploads | First-Party Remote MCP Server | First Paid Tier (Monthly) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **[Notie](https://notie.pro)** | **Unlimited** | **Unlimited** | Free | **Free** (drawn or typed) | **Free** (10 MB/file, 1 GB; Pro 100 MB/file, 25 GB) | **Yes — `https://notie.pro/mcp` (OAuth 2.1, Free & Pro)** | **$24/mo** ($19/mo yearly) |
+| **[Notie](https://notie.pro)** | **Unlimited** (fair use) | **Unlimited** | Free | **Free** (drawn or typed) | **Free** (10 MB/file, 1 GB; Pro 100 MB/file, 25 GB) | **Yes — `https://notie.pro/mcp` (OAuth 2.1, Free & Pro)** | **$24/mo** ($19/mo yearly) |
 | **Google Forms** | Unlimited | Unlimited | Basic section jumps | Not built-in | Free (respondents sign in to Google) | No official MCP (third-party wrappers) | Workspace tiers |
-| **Tally** | Unlimited | Unlimited | Free | Free | Free (10 MB/file) | Yes — `https://api.tally.so/mcp` | $29/mo ($290/yr) |
-| **Fillout** | 1,000 / mo | Unlimited | Free | Free | Free | No official MCP | $19/mo ($15/mo yearly) |
+| **Tally** | Unlimited (fair use) | Unlimited | Free | Free | Free (10 MB/file) | Yes — `https://api.tally.so/mcp` | $29/mo ($290/yr) |
+| **Fillout** | 1,000 / mo | Unlimited | Free | Paid (Starter+) | Free | No official MCP | $19/mo ($15/mo yearly) |
 | **Jotform** | 100 / mo (500 stored; 10,000 views/mo) | 5 active forms | Free (within caps) | Free (within caps) | Free (100 MB total space) | Yes — `https://mcp.jotform.com` | $39/mo ($34/mo yearly) |
-| **Typeform** | 10 / mo across account | Unlimited | Paid plans | Not built-in | Paid plans | Yes — `https://api.typeform.com/mcp` (OAuth) | $39/mo ($28/mo yearly) |
-| **Paperform** | None (14-day trial) | Trial only | Paid plans | Paid plans | Paid plans | No official MCP | $29/mo ($24/mo yearly) |
-| **ScoreApp** | 100 total leads lifetime | 1 live scorecard | Free (within cap) | Not built-in | Paid quiz/scorecard tiers | Read-only — `https://mcp.scoreapp.com` | $39/mo ($32/mo yearly) |
+| **Typeform** | 10 / mo across account | Unlimited | Free (within 10/mo cap) | Not built-in | Paid plans | Yes — `https://api.typeform.com/mcp` (OAuth) | $39/mo ($28/mo yearly) |
+| **Paperform** | 30 / mo | Unlimited | Free | Free (Signature field; 3 Papersign docs/mo) | Free (100 MB total storage) | Yes — `https://api.paperform.app/mcp` (OAuth, scoped) | $59/mo ($49/mo yearly) |
+| **ScoreApp** | 10 / mo | 1 live scorecard | Paid (Starter+) | Not built-in | Not built-in | Yes — `https://mcp.scoreapp.com` (OAuth, read & write) | $39/mo ($351/yr) |
 
-For a full OAuth scope, workspace isolation, and delete-safety breakdown across all 15 official form-creation MCP servers, see **[Best MCP Form Builders Compared (2026)](https://notie.pro/blog/best-mcp-form-builders)**.
+For a deeper OAuth scope, workspace isolation, and delete-safety breakdown across official MCP form servers, see **[Best MCP Form Builders Compared (2026)](https://notie.pro/blog/best-mcp-form-builders)**.
 
 ---
 
