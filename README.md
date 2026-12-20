@@ -110,7 +110,7 @@ AI agents break down when client requirements arrive scattered across Slack thre
 
 1. **Draft the intake form from your spec:**
    > *"Create a client intake form for a web design studio with project goals, budget range, a follow-up question only if they need a rush timeline, a file upload for brand assets, and a signature. Then give me the link to review it."*
-2. ** Coaching & recurring check-ins:**
+2. **Coaching & recurring check-ins:**
    > *"Build a 90-second weekly coaching check-in with a 1-to-5 energy scale, one win, one blocker and next week's priority, and give me the link to review it."*
 3. **Clone & adapt a verified template:**
    > *"Make a copy of Notie's sample quiz, name it 'Workshop check', and list its questions so I can replace them with my own. Give me the link to review it."*
@@ -133,7 +133,7 @@ Every connection scopes access to **All workspaces** or **specific workspaces yo
 | `pages:read` | | `get_page` | A page's text and questions (**private notes are stripped**). |
 | `pages:read` | | `get_share_links` | Public link (`notie.pro/p/<id>` or subdomain) and embed code of a published page. |
 | `pages:read` | | `get_analytics` | Views, starts, and completions. |
-| `pages:read` | | `list_templates` | Notie's 35+ ready-made templates to start from. |
+| `pages:read` | | `list_templates` | Notie's 15 ready-made templates to start from. |
 | `pages:write` | **Create and edit pages and forms** | `create_form` | Create a new draft form from structured blocks and questions. |
 | `pages:write` | | `create_from_template` | Create a new draft from a Notie template. |
 | `pages:write` | | `edit_page` | Add, change, and move questions, options, conditional rules, and quiz points (saved as a draft). |
@@ -155,18 +155,20 @@ Every connection scopes access to **All workspaces** or **specific workspaces yo
 
 ## 2026 Free Form Builder Limits & MCP Benchmark
 
-Verified against official vendor pricing and documentation on **December 19, 2026**:
+Verified against official vendor pricing and documentation on **December 20, 2026**:
 
 | Form Builder | Free Monthly Responses | Free Form Cap | Conditional Logic | E-Signatures on Free | File Uploads | First-Party Remote MCP Server | First Paid Tier (Monthly) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **[Notie](https://notie.pro)** | **Unlimited** | **Unlimited** | Free | **Free** (drawn or typed) | **Free** (10 MB/file, 1 GB; Pro 100 MB/file, 25 GB) | **Yes — `https://notie.pro/mcp` (OAuth 2.1, Free & Pro)** | **$24/mo** ($19/mo yearly) |
-| **Google Forms** | Unlimited | Unlimited | Basic section jumps | Not built-in | Free (respondents sign in to Google) | No (REST API / third-party wrappers) | Workspace tiers |
-| **Tally** | Unlimited | Unlimited | Free | Free | Free (10 MB/file) | Yes — `https://api.tally.so/mcp` | $29/mo ($24/mo yearly) |
-| **Fillout** | 1,000 / mo | Unlimited | Free | Free | Free | No official remote MCP | $19/mo ($15/mo yearly) |
+| **Google Forms** | Unlimited | Unlimited | Basic section jumps | Not built-in | Free (respondents sign in to Google) | No official MCP (third-party wrappers) | Workspace tiers |
+| **Tally** | Unlimited | Unlimited | Free | Free | Free (10 MB/file) | Yes — `https://api.tally.so/mcp` | $29/mo ($290/yr) |
+| **Fillout** | 1,000 / mo | Unlimited | Free | Free | Free | No official MCP | $19/mo ($15/mo yearly) |
 | **Jotform** | 100 / mo (500 stored; 10,000 views/mo) | 5 active forms | Free (within caps) | Free (within caps) | Free (100 MB total space) | Yes — `https://mcp.jotform.com` | $39/mo ($34/mo yearly) |
-| **Typeform** | 10 / mo across account | Unlimited | Paid plans | Not built-in | Paid plans | No official remote MCP | $29/mo ($25/mo yearly) |
-| **Paperform** | None (14-day trial) | Trial only | Paid plans | Paid plans | Paid plans | Yes (paid account required) | $29/mo ($24/mo yearly) |
-| **ScoreApp** | 100 total leads lifetime | 1 live scorecard | Free (within cap) | Not built-in | Paid quiz/scorecard tiers | No official remote MCP | $39/mo ($32/mo yearly) |
+| **Typeform** | 10 / mo across account | Unlimited | Paid plans | Not built-in | Paid plans | Yes — `https://api.typeform.com/mcp` (OAuth) | $39/mo ($28/mo yearly) |
+| **Paperform** | None (14-day trial) | Trial only | Paid plans | Paid plans | Paid plans | No official MCP | $29/mo ($24/mo yearly) |
+| **ScoreApp** | 100 total leads lifetime | 1 live scorecard | Free (within cap) | Not built-in | Paid quiz/scorecard tiers | Read-only — `https://mcp.scoreapp.com` | $39/mo ($32/mo yearly) |
+
+For a full OAuth scope, workspace isolation, and delete-safety breakdown across all 15 official form-creation MCP servers, see **[Best MCP Form Builders Compared (2026)](https://notie.pro/blog/best-mcp-form-builders)**.
 
 ---
 
