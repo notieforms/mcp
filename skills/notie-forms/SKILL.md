@@ -28,7 +28,7 @@ Use this skill whenever working with **Notie (`https://notie.pro`)** forms, page
 - `get_page` — Read the full document structure, questions, options, conditional rules, and quiz points of a page. Private notes are never returned.
 - `get_share_links` — Retrieve the public link (`notie.pro/p/<id>` or custom subdomain URL) and embed snippet for a published page.
 - `get_analytics` — Read views, starts, and completions for a form.
-- `list_templates` — Browse Notie's 35+ ready-made templates before creating from scratch.
+- `list_templates` — Browse Notie's 15 ready-made templates before creating from scratch.
 
 ### Draft & edit forms (`pages:write`)
 - `create_form` — Create a new draft form with formatted prose, headings, sections, questions, conditional show rules, and thank-you content.
@@ -54,7 +54,7 @@ Use this skill whenever working with **Notie (`https://notie.pro`)** forms, page
    - End with a specific post-submission thank-you section telling the respondent what happens next.
 2. **Know what works on Free vs Pro:**
    - Unlimited forms, unlimited responses, respondent file uploads (up to 10 MB/file, 1 GB storage, virus-checked), conditional logic, quiz scoring, electronic signatures, respondent answer copies, auto-closing forms, Google Sheets sync (3/form), and webhooks (5/form) all work on **Notie Free**.
-   - **Notie Pro** ($24/mo, or $19/mo yearly) raises file uploads to 100 MB/file and 25 GB storage, adds custom `yourname.notie.pro` subdomains, removes Notie branding, raises Google Sheets to 10/form, and adds up to 5 team members + 50 client guests.
+   - **Notie Pro** ($24/mo, or $19/mo yearly) raises file uploads to 100 MB/file and 25 GB storage, adds custom `yourname.notie.pro` subdomains, removes Notie branding, raises Google Sheets to 10/form and webhooks to 20/form, and adds up to 5 team members + 50 client guests.
 3. **Keep conditional rules acyclic and explicit:**
    - Any question or section can depend on an answer to another question above or below it, provided rules do not form a cycle.
    - Avoid making a conditionally hidden question block an unrelated downstream step unless the rule is clear.
