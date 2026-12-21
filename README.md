@@ -5,12 +5,12 @@ Official setup recipes, structured intake workflows, tool & permission reference
 - **Remote MCP Server URL:** `https://notie.pro/mcp` (Streamable HTTP + OAuth 2.1 PKCE)
 - **Plans:** Included on **Free ($0 forever)** and **Pro ($24/mo, or $19/mo billed yearly)**
 - **Live Documentation:** [https://notie.pro/integrations/mcp](https://notie.pro/integrations/mcp)
-- **Machine-Readable Docs:** [https://notie.pro/llms.txt](https://notie.pro/llms.txt) (or send `Accept: text/markdown` to any public URL on `notie.pro`)
+- **Machine-readable docs** · [Site index](https://notie.pro/llms.txt) · [MCP guide in Markdown](https://notie.pro/integrations/mcp.md)
 - **Try the Editor (No Account Needed):** [https://notie.pro/try](https://notie.pro/try)
 
 > **Important — Do NOT paste `https://notie.pro/mcp` directly into `claude_desktop_config.json`:**
-> `https://notie.pro/mcp` is a **remote HTTP + OAuth 2.1** MCP server, not a local `stdio` command. Claude's `claude_desktop_config.json` only launches local processes (`command` / `args`) and ignores bare remote `url` entries.
-> - **In Claude Desktop & Claude Web:** Open **Settings › Connectors › Add custom connector**, paste `https://notie.pro/mcp`, and complete browser sign-in.
+> `https://notie.pro/mcp` is a **remote HTTP + OAuth 2.1** MCP server, not a local `stdio` command. Use [Claude’s custom connector flow](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) to add it.
+> - **In Claude Desktop & Claude Web:** Open **Settings › Connectors › + Add › Add custom connector**, paste `https://notie.pro/mcp`, and complete browser sign-in.
 > - **In legacy stdio-only MCP hosts:** Bridge via `npx -y mcp-remote https://notie.pro/mcp` (see [Other MCP apps](#7-other-mcp-apps--stdio-only-hosts) below).
 
 ---
@@ -27,29 +27,31 @@ Or copy [`skills/notie-forms/SKILL.md`](./skills/notie-forms/SKILL.md) into your
 
 ---
 
-## Quick Connect (OAuth 2.1 — Zero Local Secret Files)
+## Quick Connect (OAuth 2.1)
 
-Notie uses browser-based **OAuth 2.1** with dynamic client registration and workspace/permission scoping. You never paste static API keys into plaintext `.json` files on disk, and you can inspect edit history or revoke any connected app at **[notie.pro/settings/mcp](https://notie.pro/settings/mcp)**.
+Sign in through your browser and choose the workspaces and permissions to share. You don’t need an API key. Open [Settings › MCP](https://notie.pro/settings/mcp) in Notie to review activity or disconnect an app you connected.
 
 ### 1. Claude (Web & Desktop)
 
 1. In Claude, open **Settings › Connectors**.
-2. Choose **Add custom connector** and name it **Notie**.
+2. For an individual account, choose **+ Add** and then **Add custom connector**.
 3. Paste the server URL:
    ```text
    https://notie.pro/mcp
    ```
-4. Choose **Connect**, sign in to Notie, choose which workspaces and permissions Claude may use, and allow access.
+4. Follow the prompts to name the connector **Notie** and add it. Connect, sign in to Notie, choose workspaces and permissions, then allow access.
 
 *(Note: Claude Free allows one custom connector. On Claude Team or Enterprise, an owner adds the connector once under **Organization settings › Connectors**, and each teammate connects their own Notie account.)*
 
 ### 2. ChatGPT
 
-1. In ChatGPT, open **Customize › Plugins** and choose **Add**, then **Add custom MCP server**.
+Availability depends on your ChatGPT plan and workspace settings. See [OpenAI’s guide](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt).
+
+1. If your ChatGPT workspace offers **Customize › Plugins**, choose **Add**, then **Add custom MCP server**.
 2. Name it **Notie**.
 3. Paste `https://notie.pro/mcp` as the **Server URL**.
 4. For **Authentication**, choose **OAuth**, tick **I understand and want to continue**, and choose **Create as a plugin**.
-5. Sign in to Notie and allow access.
+5. Sign in to Notie and allow access. Install the plugin, then select it in a chat.
 
 ### 3. Claude Code
 
@@ -137,38 +139,42 @@ Every connection scopes access to **All workspaces** or **specific workspaces yo
 | `pages:write` | **Create and edit pages and forms** | `create_form` | Create a new draft form from structured blocks and questions. |
 | `pages:write` | | `create_from_template` | Create a new draft from a Notie template. |
 | `pages:write` | | `edit_page` | Add, change, and move questions, options, conditional rules, and quiz points (saved as a draft). |
-| `pages:write` | | `remove_page_content` | Remove questions or content inside a page — annotated as destructive so your client asks first. |
+| `pages:write` | | `remove_page_content` | Remove content inside a page. Notie marks this as destructive. Whether you see a confirmation prompt depends on the client and its settings. |
 | `pages:write` | | `update_form_settings` | Toggle quiz scoring on/off or change the submit button text. |
 | `pages:write` | | `rename_page` | Change a page's title. |
-| `pages:publish` | **Publish and unpublish** *(off by default when `responses:read` is also requested)* | `publish_page` | Publish a draft to its public link, or push draft changes live. |
+| `pages:publish` | **Publish and unpublish** | `publish_page` | Publish a draft or make its changes live. On a new connection, publishing starts unchecked if the app also requests response access. |
 | `pages:publish` | | `unpublish_page` | Take a live page offline. |
 | `responses:read` | **Read form responses** | `list_responses` | Filter responses by date, text, status, or quiz score. |
-| `responses:read` | | `get_response` | Read one response in full (does not mark unread responses as seen). |
+| `responses:read` | | `get_response` | Read an individual response without marking it as seen. Locked answers and scores are withheld. File names and signature details can appear, but uploaded files and signature images are excluded. |
 
 ### Built-in Safety & Privacy Guardrails
 
 - **Draft-first edits:** `create_form`, `create_from_template`, and `edit_page` save drafts. Live respondents keep seeing the published version until you click **Update** in Notie (or explicitly grant `pages:publish` and ask the assistant to call `publish_page`).
 - **No destructive page or response deletion:** There is **no MCP tool** to delete a whole form, page, or response, invite users, change billing, or read private notes (`privateNote` blocks are stripped before `get_page` returns).
-- **One-click rollback:** Every assistant edit is attributed in Version History (for example, *"Dana via Claude"*) with a **Restore to before Claude's changes** checkpoint.
+- **Restoring drafts.** In [version history](https://notie.pro/help/writing-pages/version-history), review an available earlier version before confirming a restore. Restoring the title and content can undo later edits too. It leaves settings such as quiz mode and the submit button label unchanged. Click **Update** to apply the restored draft to an already published page.
 
 ---
 
 ## 2026 Free Form Builder Limits & MCP Benchmark
 
-Verified against official vendor pricing and documentation on **December 20, 2026**:
+Last checked in **December 2026**. The table compares free plans and US dollar prices. A dash means the figure is omitted. Check the linked vendor guides for plan limits and permissions.
 
 | Form Builder | Free Monthly Responses | Free Form Cap | Conditional Logic | E-Signatures on Free | File Uploads | First-Party Remote MCP Server | First Paid Tier (Monthly) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **[Notie](https://notie.pro)** | **Unlimited** (fair use) | **Unlimited** | Free | **Free** (drawn or typed) | **Free** (10 MB/file, 1 GB; Pro 100 MB/file, 25 GB) | **Yes — `https://notie.pro/mcp` (OAuth 2.1, Free & Pro)** | **$24/mo** ($19/mo yearly) |
-| **Google Forms** | Unlimited | Unlimited | Basic section jumps | Not built-in | Free (respondents sign in to Google) | No official MCP (third-party wrappers) | Workspace tiers |
-| **Tally** | Unlimited (fair use) | Unlimited | Free | Free | Free (10 MB/file) | Yes — `https://api.tally.so/mcp` | $29/mo ($290/yr) |
-| **Fillout** | 1,000 / mo | Unlimited | Free | Paid (Starter+) | Free | No official MCP | $19/mo ($15/mo yearly) |
-| **Jotform** | 100 / mo (500 stored; 10,000 views/mo) | 5 active forms | Free (within caps) | Free (within caps) | Free (100 MB total space) | Yes — `https://mcp.jotform.com` | $39/mo ($34/mo yearly) |
-| **Typeform** | 10 / mo across account | Unlimited | Free (within 10/mo cap) | Not built-in | Paid plans | Yes — `https://api.typeform.com/mcp` (OAuth) | $39/mo ($28/mo yearly) |
-| **Paperform** | 30 / mo | Unlimited | Free | Free (Signature field; 3 Papersign docs/mo) | Free (100 MB total storage) | Yes — `https://api.paperform.app/mcp` (OAuth, scoped) | $59/mo ($49/mo yearly) |
-| **ScoreApp** | 10 / mo | 1 live scorecard | Paid (Starter+) | Not built-in | Not built-in | Yes — `https://mcp.scoreapp.com` (OAuth, read & write) | $39/mo ($351/yr) |
+| **Google Forms** | [Up to 500,000 stored responses and 1 GB of form and response data per form](https://support.google.com/docs/answer/139706), excluding uploads | — | Basic section jumps | [Not listed as a question type](https://support.google.com/docs/answer/7322334) | Free (respondents sign in to Google) | [Forms is not listed in the Workspace MCP guide](https://developers.google.com/workspace/guides/configure-mcp-servers) | Workspace tiers |
+| **[Tally](https://tally.so/pricing)** | Unlimited (fair use) | Unlimited | Free | Free | Free (10 MB/file) | Yes — `https://api.tally.so/mcp` | $29/mo ($290/yr) |
+| **[Fillout](https://www.fillout.com/pricing)** | 1,000 / mo | Unlimited | Free | Paid (Starter+) | Free | [Zite MCP excludes creating and editing Fillout forms](https://www.zite.com/help/platform/workspaces/mcp-and-agents) | $19/mo ($15/mo yearly) |
+| **[Jotform](https://www.jotform.com/pricing/)** | 100 / mo (500 stored; 10,000 views/mo) | 5 active forms | Free (within caps) | Free (within caps) | Free (100 MB total space) | Yes — `https://mcp.jotform.com` | $39/mo ($34/mo yearly) |
+| **[Typeform](https://www.typeform.com/pricing)** | 10 / mo across account | Unlimited | Free (within 10/mo cap) | [Signature requires a qualifying paid plan](https://help.typeform.com/hc/en-us/articles/47582561560724-Signature-question) | Paid plans | Yes — `https://api.typeform.com/mcp` (OAuth) | $39/mo |
+| **[Paperform](https://paperform.com/pricing/)** | 30 / mo | Unlimited | Free | Free (Signature field; 3 Papersign docs/mo) | Free (100 MB total storage) | Yes — `https://api.paperform.app/mcp` (OAuth, scoped) | $59/mo ($49/mo yearly) |
+| **[ScoreApp](https://www.scoreapp.com/pricing/)** | 10 / mo | 1 live scorecard | [Logic jumps](https://support.scoreapp.com/article/150-logic-jumps-conditional-questions) (Free eligibility unclear) | [Not listed in the question guide](https://support.scoreapp.com/article/71-understanding-score-logic) | [Not listed in the question guide](https://support.scoreapp.com/article/71-understanding-score-logic) | [Read only or read and write](https://support.scoreapp.com/article/239-scoreapp-mcp) — `https://mcp.scoreapp.com` | $39/mo |
 
-For a deeper OAuth scope, workspace isolation, and delete-safety breakdown across official MCP form servers, see **[Best MCP Form Builders Compared (2026)](https://notie.pro/blog/best-mcp-form-builders)**.
+### Where other builders fit
+
+- **File collection.** [Google Forms](https://support.google.com/docs/answer/7322334) saves uploads to Google Drive. [Typeform](https://help.typeform.com/hc/en-us/articles/47582561560724-Signature-question) lets people upload an image of a signature on qualifying paid plans.
+- **Payments and bookings.** [Tally](https://tally.so/pricing) includes payment collection on Free. [Jotform Starter](https://www.jotform.com/pricing/) allows 10 payment submissions per month. [Fillout](https://www.fillout.com/pricing) includes scheduling forms on Free.
+- **Documents and reports.** [Paperform](https://paperform.com/pricing/) includes three Papersign documents a month on Free, separately from its signature field. [ScoreApp Business](https://www.scoreapp.com/pricing/) offers dynamic PDF reports.
 
 ---
 

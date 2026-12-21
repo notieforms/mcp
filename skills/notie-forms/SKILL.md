@@ -10,8 +10,8 @@ Use this skill whenever working with **Notie (`https://notie.pro`)** forms, page
 ## 1. Connection & Authentication Rules (Critical)
 
 - **Remote HTTP + OAuth 2.1 endpoint:** `https://notie.pro/mcp`
-- **Never put `https://notie.pro/mcp` directly into `claude_desktop_config.json`:** Claude Desktop's JSON config file only runs local `stdio` processes and silently ignores bare `url` entries.
-  - **Claude Desktop / Claude Web:** Connect in **Settings › Connectors › Add custom connector** with `https://notie.pro/mcp`.
+- **Never put `https://notie.pro/mcp` directly into `claude_desktop_config.json`:** Use the remote connector flow for an HTTP server.
+  - **Claude Desktop / Claude Web:** Connect in **Settings › Connectors › + Add › Add custom connector** with `https://notie.pro/mcp`.
   - **Claude Code:** `claude mcp add --transport http notie https://notie.pro/mcp` then `/mcp` (or `claude mcp login notie`).
   - **Codex CLI:** `codex mcp add notie --url https://notie.pro/mcp` (and `codex mcp login notie` if needed).
   - **Cursor:** Add `{"mcpServers":{"notie":{"url":"https://notie.pro/mcp"}}}` to `mcp.json`, then click **Sign In** in **Customize › MCPs**.
@@ -25,7 +25,7 @@ Use this skill whenever working with **Notie (`https://notie.pro`)** forms, page
 - `get_organization` — Check the connected organization's plan (`free` vs `pro`) and permitted workspaces.
 - `list_workspaces` — List workspaces this OAuth connection is allowed to access.
 - `list_pages` — Search or list recent forms and pages (most recently modified first).
-- `get_page` — Read the full document structure, questions, options, conditional rules, and quiz points of a page. Private notes are never returned.
+- `get_page` — Read page text, questions, options and quiz points. Private notes are excluded. The app sees conditions on questions and sections only. Check other blocks in Notie before drawing conclusions about visibility.
 - `get_share_links` — Retrieve the public link (`notie.pro/p/<id>` or custom subdomain URL) and embed snippet for a published page.
 - `get_analytics` — Read views, starts, and completions for a form.
 - `list_templates` — Browse Notie's 15 ready-made templates before creating from scratch.
@@ -39,12 +39,12 @@ Use this skill whenever working with **Notie (`https://notie.pro`)** forms, page
 - `rename_page` — Rename a page's title.
 
 ### Publish & unpublish (`pages:publish`)
-- `publish_page` — Publish a draft or push draft edits live. (`pages:publish` is off by default when `responses:read` was also requested during OAuth consent; if `publish_page` is not authorized, return the Notie editor review link so the user can click **Publish** / **Update** in one click.)
+- `publish_page` — Publish a draft or push draft edits live. On a new connection, publishing starts unchecked when the app requests both publishing and response access. Check the actual grant. If publishing is unavailable, give the user the Notie editor link to review and publish the draft.
 - `unpublish_page` — Take a published page offline.
 
 ### Read & triage responses (`responses:read`)
 - `list_responses` — List and filter form submissions by date range, search text, status, or quiz score.
-- `get_response` — Read a single submission in full (reading via MCP never marks an unread submission as seen in Notie).
+- `get_response` — Read one response without marking it as seen. Locked answers and scores are withheld. File names and signature details can appear. The tool does not return uploaded files or signature images.
 
 ## 3. Best-Practice Form Design Workflow
 
@@ -53,8 +53,8 @@ Use this skill whenever working with **Notie (`https://notie.pro`)** forms, page
    - Group multi-part intake forms into clear sections (`section` blocks) with plain-language transitions.
    - End with a specific post-submission thank-you section telling the respondent what happens next.
 2. **Know what works on Free vs Pro:**
-   - Unlimited forms, unlimited responses, respondent file uploads (up to 10 MB/file, 1 GB storage, virus-checked), conditional logic, quiz scoring, electronic signatures, respondent answer copies, auto-closing forms, Google Sheets sync (3/form), and webhooks (5/form) all work on **Notie Free**.
-   - **Notie Pro** ($24/mo, or $19/mo yearly) raises file uploads to 100 MB/file and 25 GB storage, adds custom `yourname.notie.pro` subdomains, removes Notie branding, raises Google Sheets to 10/form and webhooks to 20/form, and adds up to 5 team members + 15 client guests.
+   - **Notie Free** includes unlimited forms and responses within fair use, uploads up to 10 MB per file with 1 GB of storage, conditional logic, quiz scoring, signatures, up to 3 Google Sheets connections and up to 5 webhooks per form. An upload can still be waiting for a malware check or have no result.
+   - **Notie Pro** ($24/month or $228/year) allows 100 MB per file, 25 GB of storage, up to 10 Google Sheets connections and up to 20 webhooks per form. It removes the Notie badge, supports a `yourname.notie.pro` subdomain and allows up to 5 organization members including the owner, plus up to 15 client guests.
 3. **Keep conditional rules acyclic and explicit:**
    - Any question or section can depend on an answer to another question above or below it, provided rules do not form a cycle.
    - Avoid making a conditionally hidden question block an unrelated downstream step unless the rule is clear.
